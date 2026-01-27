@@ -66,19 +66,20 @@ module searchService 'br/public:avm/res/search/search-service:0.6.0' = {
   scope: resourceGroup
   name: 'searchServiceDeployment'
   params: {
-output searchServiceName string = searchService.outputs.name
-output searchServiceId string = searchService.outputs.resourceId
-output searchServiceEndpoint string = 'https://${searchServiceName}.search.windows.net'
     name: searchServiceName
     location: location
     sku: searchServiceSku
     tags: tags
     replicaCount: 1
     partitionCount: 1
-    publicNetworkAccess: 'enabled'
+    publicNetworkAccess: 'Enabled'
     disableLocalAuth: false
   }
 }
+
+output searchServiceName string = searchService.outputs.name
+output searchServiceId string = searchService.outputs.resourceId
+output searchServiceEndpoint string = 'https://${searchServiceName}.search.windows.net'
 
 output resourceGroupName string = resourceGroup.name
 output resourceGroupId string = resourceGroup.id
